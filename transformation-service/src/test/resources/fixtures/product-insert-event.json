@@ -1,0 +1,21 @@
+{
+  "before": null,
+  "after": {
+    "id": 101,
+    "name": "Test Ürün",
+    "description": "Test açıklaması",
+    "price": 199.99,
+    "stock": 100,
+    "category_id": 3,
+    "is_active": true,
+    "created_at": 1718000000000,
+    "updated_at": 1718000000000
+  },
+  "op": "c",
+  "ts_ms": 1718000000000,
+  "source": {
+    "db": "ecommerce",
+    "table": "products",
+    "lsn": 12345678
+  }
+}

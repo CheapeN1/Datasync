@@ -1,0 +1,69 @@
+{
+  "title": "DataSync CDC Pipeline",
+  "uid": "datasync-pipeline",
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "title": "CDC Events Processed / sec",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "targets": [{
+        "expr": "rate(cdc_events_processed_total{table=\"products\"}[1m])",
+        "legendFormat": "events/sec"
+      }]
+    },
+    {
+      "id": 2,
+      "title": "Duplicate Events",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "targets": [{
+        "expr": "rate(cdc_events_duplicate_total{table=\"products\"}[5m])",
+        "legendFormat": "duplicates/sec"
+      }]
+    },
+    {
+      "id": 3,
+      "title": "Error Rate",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "targets": [{
+        "expr": "rate(cdc_events_error_total{table=\"products\"}[5m])",
+        "legendFormat": "errors/sec"
+      }]
+    },
+    {
+      "id": 4,
+      "title": "Processing Duration (p99)",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "targets": [{
+        "expr": "histogram_quantile(0.99, rate(cdc_processing_duration_seconds_bucket{table=\"products\"}[5m]))",
+        "legendFormat": "p99 latency"
+      }]
+    },
+    {
+      "id": 5,
+      "title": "CDC Events Over Time",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 4 },
+      "targets": [
+        {
+          "expr": "rate(cdc_events_processed_total[1m])",
+          "legendFormat": "Processed"
+        },
+        {
+          "expr": "rate(cdc_events_error_total[1m])",
+          "legendFormat": "Errors"
+        },
+        {
+          "expr": "rate(cdc_events_duplicate_total[1m])",
+          "legendFormat": "Duplicates"
+        }
+      ]
+    }
+  ],
+  "time": { "from": "now-1h", "to": "now" },
+  "refresh": "10s"
+}

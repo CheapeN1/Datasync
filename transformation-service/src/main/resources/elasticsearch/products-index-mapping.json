@@ -1,0 +1,47 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "analysis": {
+      "analyzer": {
+        "turkish": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "turkish_stop", "turkish_stemmer"]
+        }
+      },
+      "filter": {
+        "turkish_stop": {
+          "type": "stop",
+          "stopwords": "_turkish_"
+        },
+        "turkish_stemmer": {
+          "type": "stemmer",
+          "language": "turkish"
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "id":             { "type": "long" },
+      "name": {
+        "type": "text",
+        "analyzer": "turkish",
+        "fields": {
+          "keyword": { "type": "keyword", "ignore_above": 256 }
+        }
+      },
+      "description":    { "type": "text", "analyzer": "turkish" },
+      "price":          { "type": "scaled_float", "scaling_factor": 100 },
+      "stock":          { "type": "integer" },
+      "category_id":    { "type": "keyword" },
+      "category_name":  { "type": "keyword" },
+      "is_deleted":     { "type": "boolean" },
+      "lsn":            { "type": "long" },
+      "operation_type": { "type": "keyword" },
+      "updated_at":     { "type": "date" },
+      "synced_at":      { "type": "date" }
+    }
+  }
+}

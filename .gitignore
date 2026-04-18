@@ -1,0 +1,37 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Claude Code
+.claude/
+
+# Maven build output
+target/
+*.jar
+*.war
+*.class
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes (local data)
+docker/volumes/
+
+# Secrets / local overrides
+*.env
+.env
+.env.local
+application-local.yml
+application-secret.yml
+
+# Gradle (if ever used)
+.gradle/
+build/
